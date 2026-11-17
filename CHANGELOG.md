@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.1.20 (2026-11-17)
+
+- `odc-graph` sections 4–5: `context_themes` can return an older theme style sheet than the one deployed (observed hours after a Mobile publish). Before reporting a CSS paste as missing, read the served file: `/<AppPath>/moduleservices/moduleinfo` → `manifest.urlVersions` → `/<AppPath>/css/<Module>.<Theme>__<hash>.css` (minified: compare without whitespace).
+
 ## 0.1.19 (2026-11-12)
 
 - `odc-graph` script: a Switch node now prints each condition (`Condition n: <expr> -> <target>`) and walks its branches in evaluation order (`ISwitchCondition.Index`), `Otherwise` last. Before, conditions were missing and branches followed the edge order, so two revisions with the same Switch could look reordered in a diff. SKILL.md section 3 documents the structure.
