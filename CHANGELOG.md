@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.1.21 (2026-12-01)
+
+- `odc-workflow` section 9: one instance of each Timer runs at a time (waking a running Timer queues the next run), so a Timer working a queue needs no self-lock; Events run concurrently and still need a claim. Sources: docs-odc `timers/intro.md`, `timers/timer-create-run.md`, `batch-integration/parallel.md`.
+
 ## 0.1.20 (2026-11-17)
 
 - `odc-graph` sections 4–5: `context_themes` can return an older theme style sheet than the one deployed (observed hours after a Mobile publish). Before reporting a CSS paste as missing, read the served file: `/<AppPath>/moduleservices/moduleinfo` → `manifest.urlVersions` → `/<AppPath>/css/<Module>.<Theme>__<hash>.css` (minified: compare without whitespace).
