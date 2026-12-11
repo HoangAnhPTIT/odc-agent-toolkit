@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.1.22 (2026-12-11)
+
+- `odc-workflow` section 5 and `odc-studio-guide` "Writing values": Exception Handlers of one flow cannot share nodes (Studio: "Flow path of exception handler ... can't cross main path or other", "Ambiguous paths to Assign"). No join-point Assign across handlers; copy the nodes per handler or call a shared action.
+
 ## 0.1.21 (2026-12-01)
 
 - `odc-workflow` section 9: one instance of each Timer runs at a time (waking a running Timer queues the next run), so a Timer working a queue needs no self-lock; Events run concurrently and still need a claim. Sources: docs-odc `timers/intro.md`, `timers/timer-create-run.md`, `batch-integration/parallel.md`.
