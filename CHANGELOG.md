@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.1.23 (2026-12-18)
+
+- `odc-workflow` section 9: exceptions raised in a library cannot be public; a consumer app catches them only with All Exceptions and reads `ExceptionMessage` (technical text such as a REST `Response.StatusLine`). Show a fixed text in the last branch of the app's `OnException`. Observed in ODC Studio; docs-odc `handle-exceptions.md` for service actions.
+
 ## 0.1.22 (2026-12-11)
 
 - `odc-workflow` section 5 and `odc-studio-guide` "Writing values": Exception Handlers of one flow cannot share nodes (Studio: "Flow path of exception handler ... can't cross main path or other", "Ambiguous paths to Assign"). No join-point Assign across handlers; copy the nodes per handler or call a shared action.
