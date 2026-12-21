@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.1.24 (2026-12-21)
+
+- `odc-graph` section 4 and `odc-workflow` section 8: entity indexes are not in the stored graph nor in the context lookups; an index you cannot see is unknown, not missing. Ask the user to check in ODC Studio. Observed on a Mobile app entity with two indexes.
+
 ## 0.1.23 (2026-12-18)
 
 - `odc-workflow` section 9: exceptions raised in a library cannot be public; a consumer app catches them only with All Exceptions and reads `ExceptionMessage` (technical text such as a REST `Response.StatusLine`). Show a fixed text in the last branch of the app's `OnException`. Observed in ODC Studio; docs-odc `handle-exceptions.md` for service actions.

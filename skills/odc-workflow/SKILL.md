@@ -71,6 +71,7 @@ Sources: docs-odc `building-apps/publishing/publishing-your-assets.md`, `buildin
 ## 8. Context lookups or the graph
 - Context lookups (`context_entities`, `context_actions`, `context_screens`, `context_search` …) are fast and good for listing and finding. With `app` set, `owned_only` defaults to `true`; pass `false` to include library-provided rows. `app_refs` is only complete for the kinds listed in `indexedKinds`.
 - `context_graph` gives full logic and UI, for published revisions only, and can lag a publish (`graph_pending`, or an older revision with a `revision_note`). One call at a time.
+- Neither source returns entity indexes (skill `odc-graph`, section 4): an index you cannot see is unknown, not missing. Ask the user to check in ODC Studio before proposing one.
 
 ## 9. ODC facts that cause small mistakes
 - Text literal: `"..."`; a quote inside is written `""`; there are no backslash escapes; line break = `NewLine()`; any character = `Chr(n)`.
