@@ -193,6 +193,42 @@ class OdcGraphTest(unittest.TestCase):
         self.assertIn('ServerAction           Calc', out)
         self.assertIn('Structure              Item (1 attributes)', out)
 
+    def test_assignment_type_conversion_mapping(self):
+        # Observed (GUS Mobile): 'R = Api.Response' whose ValueTypeConversion maps Data -> Value (whole record),
+        # so it really stores R = Api.Response.Data; the DisplayName alone hides that.
+        b = Builder()
+        src_t, dst_t = b.node('ReferenceIStructure', Name='ApiResponse'), b.node('ReferenceIStructure', Name='Payload')
+        act = b.node('IServerAction', Name='Map')
+        r, api = b.node('IOutputParameter', Name='R'), b.node('IExecuteServerActionNode', Name='Api')
+        b.edge(act, r, 'OutputParameters', index=0)
+        start, assign, end = b.node('IStartNode', Name='Start'), b.node('IAssignNode', Label='SetR'), b.node('IEndNode', Name='End')
+        for i, n in enumerate((start, assign, end)):
+            b.edge(act, n, 'obj.Nodes', index=i)
+        b.link(start, assign, 'Sequence')
+        b.link(assign, end, 'Sequence')
+        asg = b.node('IAssignment', DisplayName='R = Api.Response')
+        b.edge(assign, asg, 'Assignments', index=0)
+        conv = b.node('ITypeConversion', IsListConversion=False, UseImplicitConversion=False, DisplayName='TypeConversion')
+        b.edge(asg, conv, 'ValueTypeConversion')
+        b.edge(conv, src_t, 'SourceElementType', parent=False)
+        b.edge(conv, dst_t, 'TargetElementType', parent=False)
+        m = b.node('IAttributeMapping', DisplayName='AttributeMapping')
+        b.edge(conv, m, 'AttributesMappings', index=0)
+        data_attr = b.node('IStructureAttribute', Name='Data')
+        sv, sid = b.node('ExpressionAST'), b.node('Identifier')
+        b.edge(m, sv, 'SourceValue')
+        b.edge(sv, sid, 'Root')
+        b.edge(sid, data_attr, 'ReferedObject', parent=False)
+        value_prop = b.node('RuntimeProperty', Name='Value')
+        tv, tid = b.node('ExpressionAST'), b.node('Identifier')
+        b.edge(m, tv, 'TargetValue')
+        b.edge(tv, tid, 'Root')
+        b.edge(tid, value_prop, 'ReferedRuntimeProp', parent=False)
+        p = self.write('conv.json', b.graph())
+        _, out = run([p, '--text', '--only', 'Map'])
+        self.assertIn('R = Api.Response', out)
+        self.assertIn('converted ApiResponse -> Payload: (whole record) = Data', out)
+
     def test_switch_conditions_in_evaluation_order(self):
         # Switch: ISwitchCondition children (Conditions) hold Value + Target + Index; the edge order differs
         b = Builder()

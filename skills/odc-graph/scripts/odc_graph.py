@@ -220,7 +220,25 @@ class Graph:
         return r
 
     def args(self, i):
-        return [(self.name(a), self.expr(self.child(a, 'Value'))) for a, _ in self.kids(i, 'Arguments')]
+        return [(self.name(a), self.expr(self.child(a, 'Value')) + self.conversion(a)) for a, _ in self.kids(i, 'Arguments')]
+
+    def conversion(self, i):
+        """'  [converted A -> B: target = source, ...]' when an assignment or argument stores a
+        ValueTypeConversion with attribute mappings (observed: 'R = Api.Response' mapping Data -> Value, which
+        really assigns Api.Response.Data). Target 'Value' is the whole target record."""
+        c = self.child(i, 'ValueTypeConversion')
+        if c is None:
+            return ''
+        types = {a.get('_type'): self.name(t) for t, a in self.out[c] if a.get('_type') in ('SourceElementType', 'TargetElementType')}
+        maps = []
+        for m, _ in self.kids(c, 'AttributesMappings'):
+            tgt = self.expr(self.child(m, 'TargetValue'))
+            maps.append(('(whole record)' if tgt == 'Value' else tgt) + ' = ' + self.expr(self.child(m, 'SourceValue')))
+        if not maps and not self.N[c].get('UseImplicitConversion'):
+            return ''
+        kind = 'implicit conversion' if self.N[c].get('UseImplicitConversion') else 'converted'
+        return (f'  [{kind} {types.get("SourceElementType", "?")} -> {types.get("TargetElementType", "?")}'
+                + (': ' + ', '.join(maps) if maps else '') + ']')
 
     # ---- flows
     def node_lines(self, i):
@@ -232,7 +250,7 @@ class Graph:
                 dn = self.N[a].get('DisplayName') or ''
                 if '=' not in dn:
                     dn = self.expr(self.child(a, 'Variable')) + ' = ' + self.expr(self.child(a, 'Value'))
-                lines.append(dn)
+                lines.append(dn + self.conversion(a))
         elif t == 'IIfNode':
             cond = self.expr(self.child(i, 'Condition'))
             lines.append('Condition: ' + cond)

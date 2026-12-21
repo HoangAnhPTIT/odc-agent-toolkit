@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.1.25 (2026-12-21)
+
+- `odc-graph`: the outline shows the type conversion stored on an assignment or argument (`[converted A -> B: (whole record) = Data]`, `[implicit conversion A -> B]`). Observed on a Mobile app: `R = Api.Response` with mapping `Data -> Value` really assigns `Api.Response.Data`; the DisplayName hid it. Test added.
+
 ## 0.1.24 (2026-12-21)
 
 - `odc-graph` section 4 and `odc-workflow` section 8: entity indexes are not in the stored graph nor in the context lookups; an index you cannot see is unknown, not missing. Ask the user to check in ODC Studio. Observed on a Mobile app entity with two indexes.
